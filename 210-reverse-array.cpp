@@ -2,43 +2,43 @@
 #include <string>
 using namespace std;
 
-const int SIZE = 5;  // array size constant
+const int SIZE = 5;  // size of the array
 
-// Function prototypes
+// function prototypes
 string* reverseArray(string *arr, int size);
 void displayArray(string *arr, int size);
 
 int main() {
     cout << "Starting program..." << endl;
 
-    // Step 1: dynamically allocate memory
+    // allocate memory for names
     string *names = new string[SIZE];
 
-    // Step 2: ask user for names
+    // get input from user
     cout << "Please enter " << SIZE << " names:" << endl;
     for (int i = 0; i < SIZE; i++) {
         cout << "Name #" << (i + 1) << ": ";
-        cin >> *(names + i);   // pointer notation
+        cin >> *(names + i);   // same as names[i]
     }
 
-    // Step 3: show original array
+    // show original array
     cout << "Original array: ";
     displayArray(names, SIZE);
 
-    // Step 4: reverse the array
+    // reverse array
     reverseArray(names, SIZE);
 
-    // Step 5: show reversed array
+    // show reversed array
     cout << "Reversed array: ";
     displayArray(names, SIZE);
 
-    // Step 6: free memory
+    // free memory
     delete[] names;
 
     return 0;
 }
 
-// Reverse function
+// reverse the array in-place
 string* reverseArray(string *arr, int size) {
     for (int i = 0; i < size / 2; i++) {
         string temp = *(arr + i);
@@ -48,7 +48,7 @@ string* reverseArray(string *arr, int size) {
     return arr;
 }
 
-// Display function
+// display array elements
 void displayArray(string *arr, int size) {
     for (int i = 0; i < size; i++) {
         cout << *(arr + i) << " ";
